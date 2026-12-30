@@ -1,10 +1,10 @@
 # 통합 매뉴얼
 
-Google Drive에 PDF 원본을 두고, 이 사이트에서 주제별로 찾아 여는 작은 매뉴얼 목록입니다. 검색은 제목, 설명, 주제, 키워드에 적용됩니다.
+Google Drive에 원본 파일을 두고, 이 사이트에서 게시글처럼 찾아 여는 작은 매뉴얼 목록입니다. 검색은 제목, 설명, 주제, 키워드에 적용됩니다.
 
 ## 문서 추가하기
 
-1. PDF를 Google Drive에 업로드합니다.
+1. 문서 파일을 Google Drive에 업로드합니다.
 2. 공유 권한을 확인하고 파일 링크를 복사합니다. 내부 자료라면 조직 계정만 접근할 수 있게 설정하세요.
 3. `manuals.js`의 배열에 문서 정보를 추가합니다.
 4. 변경 내용을 GitHub 저장소에 올리면 Pages 배포가 자동으로 실행됩니다.
@@ -17,6 +17,7 @@ window.MANUALS = [
     category: '업무 시작',
     tags: ['계정', '온보딩'],
     updated: '2026.12',
+    format: 'PDF',
     url: 'https://drive.google.com/file/d/파일ID/view'
   }
 ];

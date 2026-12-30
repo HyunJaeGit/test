@@ -48,7 +48,7 @@
       card.rel = 'noopener noreferrer';
       const icon = document.createElement('span');
       icon.className = 'file-icon';
-      icon.textContent = 'PDF';
+      icon.textContent = item.format || '파일';
       const body = document.createElement('span');
       body.className = 'card-body';
       const title = document.createElement('span');
@@ -65,7 +65,7 @@
       meta.append(tag);
       if (item.updated) {
         const updated = document.createElement('span');
-        updated.textContent = `업데이트 ${item.updated}`;
+        updated.textContent = `파일 수정 ${item.updated}`;
         meta.append(updated);
       }
       body.append(title, description, meta);

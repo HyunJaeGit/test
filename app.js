@@ -78,6 +78,12 @@
   }
 
   search.addEventListener('input', render);
+  const noticeDialog = document.querySelector('#notice-dialog');
+  document.querySelector('#open-notice').addEventListener('click', () => noticeDialog.showModal());
+  document.querySelector('#close-notice').addEventListener('click', () => noticeDialog.close());
+  noticeDialog.addEventListener('click', event => {
+    if (event.target === noticeDialog) noticeDialog.close();
+  });
   document.addEventListener('keydown', event => {
     if (event.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
       event.preventDefault();

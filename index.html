@@ -7,6 +7,7 @@
   <title>통합 매뉴얼</title>
   <link rel="stylesheet" href="styles.css">
   <script src="manuals.js" defer></script>
+  <script src="notices.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -32,20 +33,14 @@
           <h2 id="notice-title">운영진 공지사항</h2>
         </div>
       </div>
-      <button class="notice-item" id="open-notice" type="button" aria-haspopup="dialog" aria-controls="notice-dialog">
-        <span class="notice-label">안내</span>
-        <div class="notice-copy">
-          <h3>자료 열람 안내</h3>
-          <p>매뉴얼은 Google Drive 원본 링크로 연결됩니다. 파일이 열리지 않으면 Drive 계정과 공유 권한을 확인해 주세요.</p>
-        </div>
-        <span class="notice-arrow" aria-hidden="true">↗</span>
-      </button>
+      <div class="notice-list" id="notice-list" aria-label="공지 게시글"></div>
     </section>
 
     <dialog class="notice-dialog" id="notice-dialog" aria-labelledby="notice-dialog-title">
-      <div class="dialog-topline"><span class="notice-label">운영진 공지</span><button class="dialog-close" id="close-notice" type="button" aria-label="공지사항 닫기">×</button></div>
-      <h2 id="notice-dialog-title">자료 열람 안내</h2>
-      <p>매뉴얼은 Google Drive 원본 링크로 연결됩니다. 파일이 열리지 않으면 사용 중인 Drive 계정과 해당 파일의 공유 권한을 확인해 주세요.</p>
+      <div class="dialog-topline"><span class="notice-label" id="notice-dialog-category"></span><button class="dialog-close" id="close-notice" type="button" aria-label="공지사항 닫기">×</button></div>
+      <h2 id="notice-dialog-title"></h2>
+      <div class="dialog-meta"><span id="notice-dialog-author"></span><span id="notice-dialog-date"></span></div>
+      <p id="notice-dialog-body"></p>
     </dialog>
 
     <section class="library" aria-label="매뉴얼 목록">

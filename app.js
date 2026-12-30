@@ -4,7 +4,63 @@
   const list = document.querySelector('#manual-list');
   const categoriesEl = document.querySelector('#categories');
   const count = document.querySelector('#result-count');
+  const noticeList = document.querySelector('#notice-list');
+  const notices = Array.isArray(window.NOTICES) ? [...window.NOTICES] : [];
   let activeCategory = '전체';
+
+  const noticeDialog = document.querySelector('#notice-dialog');
+  const dialogCategory = document.querySelector('#notice-dialog-category');
+  const dialogTitle = document.querySelector('#notice-dialog-title');
+  const dialogAuthor = document.querySelector('#notice-dialog-author');
+  const dialogDate = document.querySelector('#notice-dialog-date');
+  const dialogBody = document.querySelector('#notice-dialog-body');
+
+  notices.sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
+  notices.forEach(notice => {
+    const button = document.createElement('button');
+    button.className = 'notice-item';
+    button.type = 'button';
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute('aria-controls', 'notice-dialog');
+    const label = document.createElement('span');
+    label.className = 'notice-label';
+    label.textContent = notice.category;
+    const copy = document.createElement('span');
+    copy.className = 'notice-copy';
+    const title = document.createElement('span');
+    title.className = 'notice-post-title';
+    title.textContent = notice.title;
+    const summary = document.createElement('span');
+    summary.className = 'notice-post-summary';
+    summary.textContent = notice.summary;
+    copy.append(title, summary);
+    const meta = document.createElement('span');
+    meta.className = 'notice-post-meta';
+    if (notice.pinned) {
+      const pinned = document.createElement('span');
+      pinned.className = 'notice-pinned';
+      pinned.textContent = '고정';
+      meta.append(pinned);
+    }
+    const date = document.createElement('time');
+    date.className = 'notice-date';
+    date.textContent = notice.date;
+    meta.append(date);
+    const arrow = document.createElement('span');
+    arrow.className = 'notice-arrow';
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = '›';
+    button.append(label, copy, meta, arrow);
+    button.addEventListener('click', () => {
+      dialogCategory.textContent = notice.category;
+      dialogTitle.textContent = notice.title;
+      dialogAuthor.textContent = notice.author;
+      dialogDate.textContent = notice.date;
+      dialogBody.textContent = notice.body;
+      noticeDialog.showModal();
+    });
+    noticeList.append(button);
+  });
 
   const categories = ['전체', ...new Set(manuals.map(item => item.category).filter(Boolean))];
   categories.forEach(category => {
@@ -78,8 +134,6 @@
   }
 
   search.addEventListener('input', render);
-  const noticeDialog = document.querySelector('#notice-dialog');
-  document.querySelector('#open-notice').addEventListener('click', () => noticeDialog.showModal());
   document.querySelector('#close-notice').addEventListener('click', () => noticeDialog.close());
   noticeDialog.addEventListener('click', event => {
     if (event.target === noticeDialog) noticeDialog.close();

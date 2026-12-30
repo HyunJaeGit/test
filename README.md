@@ -25,6 +25,8 @@ window.MANUALS = [
 
 문서별 `url`은 공유 권한을 가진 사용자에게만 열립니다. Drive 공유 설정에 따라 Google 로그인이 필요할 수 있습니다.
 
+운영진 공지 목록과 상세 내용은 `notices.js`에서 수정할 수 있습니다. 현재 공지 문구는 화면 확인용 테스트 내용입니다.
+
 ## GitHub Pages 배포
 
 `.github/workflows/pages.yml`이 `main` 브랜치에 push될 때 사이트를 배포합니다. 저장소 Settings의 Pages에서 배포 소스를 `GitHub Actions`로 선택해야 합니다. GitHub Actions가 활성화되어 있어야 합니다.

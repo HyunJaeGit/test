@@ -27,3 +27,5 @@ window.MANUALS = [
 ## GitHub Pages 배포
 
 `.github/workflows/pages.yml`이 `main` 브랜치에 push될 때 사이트를 배포합니다. 저장소 Settings의 Pages에서 배포 소스를 `GitHub Actions`로 선택해야 합니다. GitHub Actions가 활성화되어 있어야 합니다.
+
+사이트 주소는 [https://hyunjaegit.github.io/test/](https://hyunjaegit.github.io/test/)입니다. 첫 배포가 완료된 뒤 접속할 수 있습니다.
